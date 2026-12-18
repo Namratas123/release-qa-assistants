@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Store Release QA Assistant — Powered by AI Connect</title>
+    <link rel="mcp" href="/mcp/server-card" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+      defer
+    ></script>
+    <style>
+      :root {
+        --bg: var(--aic-ground, #f8fafc);
+        --surface: var(--aic-surface, #ffffff);
+        --ink: var(--aic-ink, #0f172a);
+        --muted: var(--aic-muted, #475569);
+        --border: #e2e8f0;
+        --accent: #2563eb;
+      }
+
+      html[data-aic-theme='dark'] {
+        --bg: var(--aic-ground, #0b1120);
+        --surface: var(--aic-surface, #111827);
+        --ink: var(--aic-ink, #f8fafc);
+        --muted: var(--aic-muted, #94a3b8);
+        --border: #1e293b;
+        --accent: #60a5fa;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.5;
+      }
+
+      header,
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 24px;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      select,
+      button.toggle {
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      main {
+        display: grid;
+        gap: 28px;
+        padding-bottom: 110px;
+      }
+
+      .hero h1 {
+        margin: 8px 0 10px;
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+
+      .hero p {
+        margin: 0 0 18px;
+        max-width: 64ch;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      aiconnect-search {
+        display: block;
+        max-width: 760px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+
+      .card .meta {
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .badge {
+        font-size: 12px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+
+      @media (max-width: 640px) {
+        header,
+        main {
+          padding-inline: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">Store Release QA Assistant</div>
+      <div class="controls">
+        <label>
+          <span class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Language</span>
+          <select id="locale-select" aria-label="Language">
+            <option value="en">English (en)</option>
+            <option value="fr">Français (fr)</option>
+            <option value="he">עברית (he · RTL)</option>
+            <option value="ar">العربية (ar · RTL)</option>
+            <option value="zh">中文 (zh)</option>
+          </select>
+        </label>
+        <button id="theme-toggle" class="toggle" type="button" aria-pressed="false">Dark mode</button>
+        <aiconnect-chat
+          variant="panel"
+          mcp="/api/mcp"
+          launcher-label="Ask Release QA"
+          credit
+          system="You are a Release and Quality Engineering assistant. Always call list_stores, get_store_checklist, or audit_release_readiness before answering. Keep answers concise, factual, and in the visitor's language."
+          suggestions='["Checklist for Firefox Add-ons submission", "Audit release 0.2.2 for Chrome and Firefox with en, fr only", "Common App Store rejection reasons"]'
+          tool-labels='{"list_stores":"Loading supported stores","get_store_checklist":"Reading store checklist","audit_release_readiness":"Auditing release gates"}'
+        ></aiconnect-chat>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Ship extensions &amp; mobile apps cleanly across every store.</h1>
+        <p>
+          Ask questions or audit a release candidate on your own AI account with TensorPass AI Connect.
+          Answers are grounded in our live MCP server (<code>/api/mcp</code>) covering Chrome Web Store,
+          Firefox Add-ons, Apple App Store, and Google Play across all 5 locales.
+        </p>
+        <aiconnect-search
+          mcp="/api/mcp"
+          credit
+          system="You are a Release and Quality Engineering assistant. Call the MCP tools first and answer concisely in the visitor's language."
+          suggestions='["What does Chrome Web Store require for Manifest V3?", "Audit 0.2.2 for all 4 stores with 5 locales and reproducible build"]'
+        ></aiconnect-search>
+      </section>
+
+      <section aria-label="Supported Release Stores">
+        <div class="grid">
+          <article class="card" data-store="chrome-web-store">
+            <div class="meta">Manifest V3 .zip · 1-3 days</div>
+            <h2>Chrome Web Store</h2>
+            <p>Chromium browsers (Chrome, Edge, Brave, Opera). Verifies MV3 service workers, host permissions, and reproducible builds.</p>
+          </article>
+          <article class="card" data-store="firefox-addons">
+            <div class="meta">Signed .xpi + source · 1-5 days</div>
+            <h2>Firefox Add-ons (AMO)</h2>
+            <p>Firefox desktop. Checks gecko ID, web-ext lint, reproducible source bundle instructions, and data collection permissions.</p>
+          </article>
+          <article class="card" data-store="app-store">
+            <div class="meta">Signed .ipa / .pkg · 1-2 days</div>
+            <h2>Apple App Store</h2>
+            <p>iPhone, iPad, Safari Web Extension, macOS. Checks privacy labels, RTL safe areas, IAP sandbox, and notarization.</p>
+          </article>
+          <article class="card" data-store="google-play">
+            <div class="meta">Signed .aab · 1-4 days</div>
+            <h2>Google Play</h2>
+            <p>Android. Checks Play App Signing, Data Safety form, Internal Testing promotion, and Chrome local handoff.</p>
+          </article>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge">MCP Server: /api/mcp</span>
+          <span class="badge">Server Card: /mcp/server-card</span>
+          <span class="badge">5 Locales (LTR + RTL)</span>
+          <span class="badge">Playwright Chromium + Firefox CI</span>
+        </div>
+      </section>
+    </main>
+
+    <aiconnect-chat
+      variant="popup"
+      mcp="/api/mcp"
+      credit
+      system="You are a Release and Quality Engineering assistant. Always call list_stores, get_store_checklist, or audit_release_readiness before answering. Answer concisely in the visitor's language."
+      suggestions='["Compare Chrome Web Store vs Firefox Add-ons review checks", "Audit release 0.2.2 missing Hebrew and Arabic"]'
+      tool-labels='{"list_stores":"Loading supported stores","get_store_checklist":"Reading store checklist","audit_release_readiness":"Auditing release gates"}'
+    ></aiconnect-chat>
+
+    <script>
+      const RTL_LOCALES = new Set(['he', 'ar']);
+      const VALID_LOCALES = new Set(['en', 'fr', 'he', 'ar', 'zh']);
+      const localeSelect = document.getElementById('locale-select');
+      const themeToggle = document.getElementById('theme-toggle');
+
+      function applyLocale(rawLocale) {
+        const locale = VALID_LOCALES.has(rawLocale) ? rawLocale : 'en';
+        document.documentElement.lang = locale;
+        document.documentElement.dir = RTL_LOCALES.has(locale) ? 'rtl' : 'ltr';
+        localeSelect.value = locale;
+        document.querySelectorAll('aiconnect-chat, aiconnect-search').forEach((el) => {
+          el.setAttribute('locale', locale);
+        });
+      }
+
+      function applyTheme(dark) {
+        if (dark) {
+          document.documentElement.dataset.aicTheme = 'dark';
+          themeToggle.textContent = 'Light mode';
+          themeToggle.setAttribute('aria-pressed', 'true');
+        } else {
+          delete document.documentElement.dataset.aicTheme;
+          themeToggle.textContent = 'Dark mode';
+          themeToggle.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      const params = new URLSearchParams(location.search);
+      applyLocale(params.get('lang') || 'en');
+      applyTheme(params.get('theme') === 'dark');
+
+      localeSelect.addEventListener('change', (e) => {
+        applyLocale(e.target.value);
+      });
+
+      themeToggle.addEventListener('click', () => {
+        applyTheme(document.documentElement.dataset.aicTheme !== 'dark');
+      });
+    </script>
+  </body>
+</html>
